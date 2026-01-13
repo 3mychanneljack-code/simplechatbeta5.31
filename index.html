@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Chat</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#020611;color:white;height:100vh;display:flex}
+.sidebar{width:260px;background:#050a18;border-right:1px solid #101828;padding:15px}
+.sidebar h2{margin:0 0 10px}
+.sidebar button{width:100%;padding:10px;margin-bottom:8px;border:none;border-radius:8px;background:#0f172a;color:white;cursor:pointer}
+.contacts div{display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;cursor:pointer}
+.contacts div:hover{background:#1e293b}
+.avatar{width:32px;height:32px;border-radius:50%;background:#2563eb;display:flex;align-items:center;justify-content:center}
+.chat-area{flex:1;display:flex;flex-direction:column}
+.topbar{padding:10px;border-bottom:1px solid #101828;display:flex;justify-content:space-between}
+.messages{flex:1;padding:20px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:60%;padding:8px 12px;border-radius:12px;font-size:14px}
+.you{align-self:flex-end;background:#2563eb}
+.other{background:#374151}
+.username{font-size:11px;opacity:.6}
+.typing{font-size:12px;opacity:.5;margin:5px}
+.controls{display:flex;gap:5px;padding:6px;border-bottom:1px solid #101828}
+.controls button{background:#1e293b;border:none;color:white;padding:5px;border-radius:6px}
+.input-area{display:flex;padding:10px;border-top:1px solid #101828}
+input{flex:1;padding:10px;border-radius:20px;border:none;background:#0f172a;color:white}
+.send{margin-left:6px;padding:10px 16px;border:none;border-radius:20px;background:#2563eb;color:white}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<h2>Simple Chat</h2>
+<button onclick="createChat()">➕ Create Chat</button>
+<div class="contacts" id="chatList"></div>
+</div>
+
+<div class="chat-area">
+<div class="topbar">
+<div id="chatName">Select chat</div>
+<div>
+<button onclick="startCall()">📞</button>
+</div>
+</div>
+
+<div class="controls">
+<button onclick="renameChat()">✏ Rename</button>
+<button onclick="addMember()">➕ Add</button>
+<button onclick="leaveChat()">🚪 Leave</button>
+<button onclick="muteChat()">🔕 Mute</button>
+<button onclick="inviteLink()">🔗 Invite</button>
+<button onclick="kickUser()">🗑 Kick</button>
+</div>
+
+<div class="messages" id="msgs"></div>
+<div class="typing" id="typing"></div>
+
+<div class="input-area">
+<input id="text" oninput="typingNow()" placeholder="Message...">
+<button class="send" onclick="send()">Send</button>
+</div>
+</div>
+
+<!-- LOAD YOUR JS FILE -->
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
